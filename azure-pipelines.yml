@@ -11,7 +11,9 @@ steps:
   - script: |
       set -euo pipefail
       cd /etc/GlobalCore/landing-page
-      git pull origin main
+      # Pull por HTTPS con el token del pipeline (no depende de claves SSH del server, que vencen).
+      GIT_TERMINAL_PROMPT=0 git -c http.extraheader="AUTHORIZATION: bearer $SYSTEM_ACCESSTOKEN" \
+        pull "$BUILD_REPOSITORY_URI" main
 
       # Archivos de entorno requeridos (gitignored, viven en el servidor).
       # Ver .env.example y backend/.env.example para las claves necesarias.
@@ -44,3 +46,5 @@ steps:
 
       docker image prune -f
     displayName: 'Deploy landing page + API'
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)

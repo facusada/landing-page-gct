@@ -28,7 +28,8 @@ navegador ──> nginx ──┬─> gct-landing:<port>        (sitio)
 
 `azure-pipelines.yml` dispara en cada push a `main`:
 
-1. `git pull origin main`
+1. `git pull` de `main` por HTTPS con el token del pipeline (`System.AccessToken`).
+   No usa claves SSH del server (vencen y cortan el deploy).
 2. Verifica que existan los archivos de entorno (`.env` y `backend/.env`).
    Si falta alguno, corta con un error claro (no deja el deploy a medias).
 3. `docker compose up --build -d --wait --remove-orphans`
