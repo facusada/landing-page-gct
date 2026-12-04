@@ -525,7 +525,7 @@
       "ai": { "title": "Plataformas de innovación", "description": "Inteligencia propia para la seguridad y operación de SAP." },
       "ops": { "title": "Operación gestionada", "description": "Monitorización continua y modelos de soporte flexibles." }
     },
-    "certs": ["SAP Silver Partner", "Consultores Certificados SAP", "Alianzas Estratégicas", "SAP Cloud ALM Partner"]
+    "certs": ["SAP Sell Partner", "Consult and Implement Partner", "SAP Cloud ALM Partner", "Consultores certificados SAP", "Alianzas estratégicas"]
   },
   "technology": {
     "eyebrow": "Tecnología",
