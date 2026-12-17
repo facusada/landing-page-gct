@@ -1,0 +1,16 @@
+# Override SOLO para Azure PROD (AzureVM). No usar en global13 ni en local.
+# Fija las IPs de los contenedores en nginx_red_compartida (172.18.0.0/16).
+# Ver docs/deploy.md y docs/architecture/adr/0002-static-ips-azure-prod-override.md.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d ...
+#
+services:
+  landing-page:
+    networks:
+      nginx_red_compartida:
+        ipv4_address: 172.18.0.6
+
+  landing-api:
+    networks:
+      nginx_red_compartida:
+        ipv4_address: 172.18.0.3
